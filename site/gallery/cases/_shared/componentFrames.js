@@ -10,10 +10,16 @@ export function frameGalleryCharts(nodes) {
 }
 
 function frameAttributes(node) {
+  const brown = node.galleryFrame === "light-brown";
+  const plot = brown && node.chartSpec?.plotArea;
+  const padding = 8;
   return {
     class: "gallery-component-frame",
-    x: 0, y: 0, width: Number(node.width), height: Number(node.height), rx: 6,
-    fill: "#fff", stroke: "#ccd2cf", "stroke-width": 1,
+    x: plot ? Number(plot.x) - padding : 0,
+    y: plot ? Number(plot.y) - padding : 0,
+    width: plot ? Number(plot.width) + 2 * padding : Number(node.width),
+    height: plot ? Number(plot.height) + 2 * padding : Number(node.height),
+    rx: 6, fill: brown ? "#f0e3d5" : "#fff", stroke: brown ? "#bc9f82" : "#ccd2cf", "stroke-width": 1,
     "vector-effect": "non-scaling-stroke", "pointer-events": "none",
     "aria-hidden": "true",
   };

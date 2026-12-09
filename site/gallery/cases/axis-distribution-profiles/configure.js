@@ -1,6 +1,4 @@
-import { frameGalleryCharts } from "../_shared/componentFrames.js";
-
-/** Five-metric portfolio comparison with slim, field-matched axis distributions. */
+/** Parallel Coordinates with Box Plot and Line Chart blocks nested on every axis. */
 export async function configure(context, compose = true) {
   const {
     MAX_ZOOM, MIN_ZOOM, applyNestedAppearance, axisBindingTarget, boundsFromNodeFrame,
@@ -31,21 +29,19 @@ export async function configure(context, compose = true) {
     return node;
   };
   const fields = ["efficiency", "quality", "adoption", "resilience", "satisfaction"];
-  const parallel = await create("ParallelCoordinatesPlot", { x: 90, y: 180, width: 800, height: 350 });
+  const parallel = await create("ParallelCoordinatesPlot", { x: 90, y: 250, width: 1220, height: 650 });
   parallel.name = "Parallel Coordinates — service portfolio";
   parallel.chartSpec = {
     ...parallel.chartSpec,
     datasetId: dataset.id,
     encodings: { color: { field: "segment", type: "nominal" } },
     parallelFields: fields.map((field) => ({ field, type: "quantitative" })),
-    markGroups: [{ id: `mark-group:${parallel.id}:path`, chartId: parallel.id, role: "path", memberKeys: [], allowOverrides: true,
-      sharedConfig: { opacity: 0.52, strokeWidth: 1.1 } }],
     renderer: undefined, scales: undefined, plotArea: undefined,
   };
   renderChartNode(parallel);
   registerChartRelationship(parallel);
 
-  const box = await create("SingleBoxplot", { x: 1050, y: 180, width: 160, height: 350 });
+  const box = await create("SingleBoxplot", { x: 1450, y: 250, width: 180, height: 650 });
   box.name = "Axis distributions";
   box.chartSpec = {
     ...box.chartSpec,
@@ -57,7 +53,21 @@ export async function configure(context, compose = true) {
   renderChartNode(box);
   registerChartRelationship(box);
 
-  if (!parallel.renderedContent || !box.renderedContent) throw new Error("Axis profile blocks failed to render");
+  const line = await create("LineGraph", { x: 1450, y: 90, width: 280, height: 180 });
+  line.name = "Axis observation profiles";
+  line.galleryFrame = "light-brown";
+  line.chartSpec = {
+    ...line.chartSpec,
+    datasetId: dataset.id,
+    encodings: { x: { field: "sample_index", type: "quantitative" }, y: { field: fields[0], type: "quantitative" } },
+    axes: { x: { visible: false, labelsVisible: false }, y: { visible: false, labelsVisible: false } },
+    renderer: undefined, scales: undefined, plotArea: undefined,
+  };
+  renderChartNode(line);
+  registerChartRelationship(line);
+  if (!parallel.renderedContent || !box.renderedContent || !line.renderedContent) {
+    throw new Error("Axis profile blocks failed to render");
+  }
   await nextTick();
 
   const relationshipBatch = (sourceId) => Object.values(chartRelationships.value.nestedRelationships)
@@ -113,6 +123,7 @@ export async function configure(context, compose = true) {
     relationships.forEach((relationship) => {
       const child = findCanvasNode(relationship.childChartId);
       if (!child?.chartSpec) return;
+      if (source.id === line.id) child.galleryFrame = "light-brown";
       child.chartSpec = {
         ...child.chartSpec,
         encodings: { ...child.chartSpec.encodings, y: { field: fieldForRelationship(relationship), type: "quantitative" } },
@@ -139,7 +150,13 @@ export async function configure(context, compose = true) {
   if (compose) {
     await nestOnAxes(box, {
       parentAnchor: { x: 0.5, y: 0.52 }, childAnchor: { x: 0.5, y: 0.5 },
-      offset: { x: -20, y: 0 }, scale: { x: 0.2, y: 1.024 }, rotation: 0,
+      offset: { x: 0, y: 0 }, scale: { x: 0.55, y: 1.024 }, rotation: 0,
+      retainParent: true, callout: { enabled: false, scale: 1 },
+      decorations: [],
+    });
+    await nestOnAxes(line, {
+      parentAnchor: { x: 0.5, y: 0 }, childAnchor: { x: 0.5, y: 1 },
+      offset: { x: 0, y: -20 }, scale: { x: 0.5, y: 0.5 }, rotation: 0,
       retainParent: true, callout: { enabled: false, scale: 1 },
       decorations: [],
     });
@@ -148,11 +165,6 @@ export async function configure(context, compose = true) {
     await nextTick();
     await nextTick();
   }
-  const legend = await createCanvasItem({
-    id: "gallery:portfolio-reading-guide", name: "Portfolio title and segment legend", chartType: "", coordinateSystem: "CoordinateFree",
-    src: "", svgMarkup: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="96" viewBox="0 0 800 96"><text x="8" y="25" font-family="sans-serif" font-size="22" font-weight="600" fill="#37432b">Service portfolio</text><text x="8" y="49" font-family="sans-serif" font-size="12" fill="#68705e">48 observations / five independently scaled metrics / slim boxes show each distribution</text><g font-family="sans-serif" font-size="12" fill="#37432b"><rect x="8" y="69" width="11" height="11" rx="2" fill="#606c38"/><text x="26" y="79">Enterprise</text><rect x="135" y="69" width="11" height="11" rx="2" fill="#283618"/><text x="153" y="79">Public</text><rect x="226" y="69" width="11" height="11" rx="2" fill="#ffe6a7" stroke="#ae9560"/><text x="244" y="79">Consumer</text></g></svg>'
-  }, { x: parallel.x, y: parallel.y - 112 }, false);
-  if (legend?.[0]) Object.assign(legend[0], { x: parallel.x, y: parallel.y - 112, scaleX: 1, scaleY: 1 });
   setSelection([]);
   chartDrilldown.value = null;
   nestedDropPath.value = [];
@@ -161,11 +173,10 @@ export async function configure(context, compose = true) {
     boundsFromNodeFrame(node.x, node.y, node.width, node.height, node.scaleX, node.scaleY, node.rotation)), null);
   const viewport = canvasRef.value?.getBoundingClientRect();
   if (bounds && viewport) {
-    const zoom = clamp(Math.min((viewport.width - 300) / bounds.width, (viewport.height - 80) / bounds.height), MIN_ZOOM, MAX_ZOOM);
+    const zoom = clamp(Math.min((viewport.width - 80) / bounds.width, (viewport.height - 80) / bounds.height), MIN_ZOOM, MAX_ZOOM);
     viewZoom.value = zoom;
-    viewPan.value = { x: (viewport.width - 220 - bounds.width * zoom) / 2 - bounds.minX * zoom,
+    viewPan.value = { x: (viewport.width - bounds.width * zoom) / 2 - bounds.minX * zoom,
       y: (viewport.height - bounds.height * zoom) / 2 - bounds.minY * zoom };
   }
-  frameGalleryCharts(canvasNodes.value);
   return true;
 }
