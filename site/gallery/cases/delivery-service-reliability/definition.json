@@ -1,0 +1,101 @@
+{
+  "slug": "delivery-service-reliability",
+  "data": {
+    "kind": "table",
+    "file": "depot_outcomes.csv"
+  },
+  "blocks": [
+    {
+      "id": "depots",
+      "chartType": "Scatterplot",
+      "name": "Depot order volume and late-delivery rate",
+      "frame": {
+        "x": 90,
+        "y": 100,
+        "width": 1050,
+        "height": 680
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "orders",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "late_rate_pct",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "depot_id",
+            "type": "nominal"
+          },
+          "size": {
+            "field": "orders",
+            "type": "quantitative"
+          }
+        },
+        "axes": {
+          "x": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "y": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        }
+      }
+    },
+    {
+      "id": "outcomes",
+      "chartType": "PieChart",
+      "name": "Delivery outcomes: on time and three recorded delay categories",
+      "frame": {
+        "x": 1300,
+        "y": 100,
+        "width": 260,
+        "height": 260
+      },
+      "chartSpec": {
+        "encodings": {},
+        "angleFields": [
+          {
+            "field": "on_time",
+            "type": "quantitative"
+          },
+          {
+            "field": "weather_delay",
+            "type": "quantitative"
+          },
+          {
+            "field": "capacity_delay",
+            "type": "quantitative"
+          },
+          {
+            "field": "address_delay",
+            "type": "quantitative"
+          }
+        ]
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      },
+      "adaptWide": true
+    }
+  ],
+  "compositions": [
+    {
+      "type": "nested-pie",
+      "parent": "depots",
+      "child": "outcomes",
+      "angleFields": [
+        "on_time",
+        "weather_delay",
+        "capacity_delay",
+        "address_delay"
+      ],
+      "radiusField": "orders"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "slug": "aardvark-cell-lineage",
+  "starter": "aardvark-cell-lineage",
+  "completedCase": "aardvark-cell-lineage-composed",
+  "status": "complete",
+  "configuration": "configure.js",
+  "data": [
+    "data/cell_lineage.csv"
+  ],
+  "blocks": [
+    {
+      "id": "hierarchy",
+      "chartType": "Dendrogram",
+      "name": "Dendrogram — Aardvark · Cell lineage and growth",
+      "frame": {
+        "x": 80,
+        "y": 100,
+        "width": 1800,
+        "height": 1300
+      },
+      "chartSpec": {
+        "encodings": {
+          "key": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "parent": {
+            "field": "parent_id",
+            "type": "nominal"
+          }
+        },
+        "axes": {
+          "x": {
+            "visible": false,
+            "labelsVisible": false
+          },
+          "y": {
+            "visible": false,
+            "labelsVisible": false
+          }
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "chartType": "LineGraph",
+      "name": "Editable node profile — Aardvark · Cell lineage and growth",
+      "frame": {
+        "x": 2000,
+        "y": 200,
+        "width": 440,
+        "height": 240
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "lifetime_progress_pct",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "mass_relative_to_birth_pct",
+            "type": "quantitative"
+          }
+        },
+        "axes": {
+          "x": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "y": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        },
+        "series": {
+          "field": "node_id",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "id": "absolute-time",
+      "chartType": "MultiLineChart",
+      "name": "All seven cell tracks on the original source-time axis",
+      "frame": {
+        "x": 2100,
+        "y": 100,
+        "width": 1250,
+        "height": 650
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "source_time",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "mass_relative_to_birth_pct",
+            "type": "quantitative"
+          }
+        },
+        "series": {
+          "field": "node_id",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "id": "track-summary",
+      "chartType": "Scatterplot",
+      "name": "Observed track length and net relative mass change",
+      "frame": {
+        "x": 2100,
+        "y": 900,
+        "width": 1250,
+        "height": 650
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "observed_samples",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "net_mass_change_pct",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "node_id",
+            "type": "nominal"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-is_summary",
+            "kind": "filter",
+            "mode": "values",
+            "field": "is_summary",
+            "values": [
+              "yes"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ]
+      }
+    }
+  ],
+  "composition": [
+    {
+      "type": "nested",
+      "parent": "hierarchy",
+      "child": "profile",
+      "targets": 7,
+      "inheritedFilter": "node_id"
+    }
+  ],
+  "gallery": {
+    "number": "11",
+    "title": "Aardvark+ · Lineage and growth comparison",
+    "description": "Seven actual cell tracks combine a lineage view with nested growth curves, an original-time comparison plot and a track-length versus net-growth overview.",
+    "tags": [
+      "VA extension",
+      "Nested",
+      "Three views"
+    ],
+    "blocks": [
+      "Dendrogram",
+      "Nested Line Chart",
+      "Multi-line Chart",
+      "Scatterplot"
+    ],
+    "coordinateSystems": [
+      "Cartesian"
+    ],
+    "file": {
+      "type": "PUBLISHED VA DEMO DATA",
+      "name": "cell_lineage.csv",
+      "description": "2949 observations. Founder track 1 and its first two descendant generations: seven observed cell tracks, all 2,949 original samples retained. Cell IDs and parent IDs are preserved. Relative mass is 100 × mass / first observed mass of that track; progress is 100 × (time - first time) / observed track duration. Original time and mass are retained without assigning undocumented units.",
+      "files": [
+        "cell_lineage.csv",
+        "reference.html"
+      ]
+    },
+    "bindings": [
+      {
+        "field": "node_id / parent_id",
+        "role": "Observed cell track identity and division relation"
+      },
+      {
+        "field": "lifetime_progress_pct",
+        "role": "Within-track progress, 0–100%; not a shared absolute-time axis"
+      },
+      {
+        "field": "mass_relative_to_birth_pct",
+        "role": "Mass relative to first observation of the same cell, %"
+      },
+      {
+        "field": "source_time / mass_source",
+        "role": "Original author-provided values for audit and rebinding"
+      },
+      {
+        "field": "source_time",
+        "role": "Common original recorded-time coordinate in the auxiliary multi-line chart; source time units are retained without reinterpretation"
+      },
+      {
+        "field": "observed_samples / net_mass_change_pct",
+        "role": "One summary point per cell: sample count versus 100 × (last mass / first mass − 1)"
+      }
+    ],
+    "composition": "Nest one bound profile at each hierarchy node using node_id context. Original: lineage tree with horizon charts and microscopy snippets. Adaptation: Dendrogram with nested Line Charts; horizon folding, microscopy imagery, absolute temporal tree layout and linked VA selections are outside this case. Each miniature shows its generated local numeric ticks; compare values using those ticks rather than assuming identical y extents.",
+    "editorHelp": {
+      "introduction": "Do sister cells have different mass trajectories during their observed lifetimes? Source: https://vdl.sci.utah.edu/publications/2024_vis_aardvark/ Original: lineage tree with horizon charts and microscopy snippets. Adaptation: Dendrogram with nested Line Charts; horizon folding, microscopy imagery, absolute temporal tree layout and linked VA selections are outside this case. Each miniature shows its generated local numeric ticks; compare values using those ticks rather than assuming identical y extents. Two auxiliary views add a common original-time comparison and one summary point per cell; they remain separately editable and do not add linked brushing.",
+      "steps": [
+        {
+          "title": "Author the nested view",
+          "source": "Prepared profile block",
+          "target": "Dendrogram Enter portal, then a node dot",
+          "action": "Hold and drag the profile through Enter. Continue to a tree node and release on Nested; apply across the node level. Each generated profile inherits node_id.",
+          "result": "One editable profile per node, with parent labels retained."
+        },
+        {
+          "title": "Edit the encoding",
+          "source": "Profile Config and data columns",
+          "target": "The nested profile group",
+          "action": "Change the bound measure, axes, color mapping or profile size in Config. The original observations stay in the data panel.",
+          "result": "The composition remains editable using the standard chart controls."
+        }
+      ]
+    }
+  },
+  "reference": {
+    "system": "Aardvark (VIS 2024)",
+    "paper": "https://vdl.sci.utah.edu/publications/2024_vis_aardvark/",
+    "code": "https://github.com/visdesignlab/aardvark",
+    "data": "https://apps.vdl.sci.utah.edu/aardvark-s3/Example_1/cells.csv",
+    "selection": "Founder track 1 and its first two descendant generations: seven observed cell tracks, all 2,949 original samples retained. Cell IDs and parent IDs are preserved. Relative mass is 100 × mass / first observed mass of that track; progress is 100 × (time - first time) / observed track duration. Original time and mass are retained without assigning undocumented units.",
+    "sourceSha256": "26bf0e3c34d48b35fda1114039e2876429b72ed31d35b8f38896eee1b46d380f"
+  },
+  "adaptation": {
+    "scope": "Core composite-view adaptation, not a full reproduction of the VA system",
+    "limitations": "Original: lineage tree with horizon charts and microscopy snippets. Adaptation: Dendrogram with nested Line Charts; horizon folding, microscopy imagery, absolute temporal tree layout and linked VA selections are outside this case. Each miniature shows its generated local numeric ticks; compare values using those ticks rather than assuming identical y extents."
+  },
+  "preview": {
+    "path": "preview.svg",
+    "sha256": "04a0ce3a815c34bab90768a02324d1a1e91ed34184b3cfa0693651283d9346bc",
+    "kind": "data-driven-design-preview",
+    "thumbnail": {
+      "path": "preview.svg",
+      "sha256": "04a0ce3a815c34bab90768a02324d1a1e91ed34184b3cfa0693651283d9346bc",
+      "width": 1745,
+      "height": 940
+    }
+  }
+}

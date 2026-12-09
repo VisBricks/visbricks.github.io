@@ -1,0 +1,181 @@
+{
+  "slug": "codebase-maintenance-footprint",
+  "starter": "codebase-maintenance-footprint",
+  "completedCase": "codebase-maintenance-footprint-composed",
+  "status": "complete",
+  "configuration": "configure.js",
+  "data": [
+    "data/source_footprint.csv"
+  ],
+  "blocks": [
+    {
+      "id": "structure",
+      "chartType": "RadialDendrogram",
+      "name": "Source ownership hierarchy",
+      "frame": {
+        "x": 90,
+        "y": 100,
+        "width": 760,
+        "height": 760
+      },
+      "chartSpec": {
+        "encodings": {
+          "key": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "parent": {
+            "field": "parent_id",
+            "type": "nominal"
+          },
+          "theta": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "color": {
+            "field": "subsystem",
+            "type": "nominal"
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      }
+    },
+    {
+      "id": "footprint",
+      "chartType": "RadialBarChart",
+      "name": "Nonempty source lines per file",
+      "frame": {
+        "x": 960,
+        "y": 100,
+        "width": 760,
+        "height": 760
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "radius": {
+            "field": "nonempty_lines",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "subsystem",
+            "type": "nominal"
+          }
+        },
+        "axes": {
+          "theta": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "radius": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      }
+    }
+  ],
+  "composition": [
+    {
+      "type": "concat",
+      "target": "structure",
+      "source": "footprint",
+      "sharedChannels": [
+        "angle"
+      ],
+      "direction": "radial",
+      "position": "after"
+    }
+  ],
+  "provenance": {
+    "kind": "Measured repository data",
+    "description": "Nonempty physical lines and file bytes measured from eight explicitly selected current frontend files. Hierarchy denotes source ownership, not runtime dependencies.",
+    "measuredOn": "2026-11-11",
+    "root": "CV_Author/cv-author-app/src"
+  },
+  "analysisQuestion": "Which selected source files account for the largest footprint, and where do they sit in the frontend structure?",
+  "preview": {
+    "path": "preview.svg",
+    "sha256": "95be373f3588622b4a3dd75a26d746d81e5064fb95c21a775ad1ca969494cc92",
+    "kind": "data-driven-design-preview",
+    "thumbnail": {
+      "path": "preview.svg",
+      "sha256": "95be373f3588622b4a3dd75a26d746d81e5064fb95c21a775ad1ca969494cc92",
+      "width": 1000,
+      "height": 800
+    }
+  },
+  "gallery": {
+    "number": "11",
+    "title": "Where is the maintenance footprint?",
+    "description": "Measured source files: trace each large file to its subsystem using a radial tree and aligned outer bars. Code size describes footprint, not complexity or quality.",
+    "tags": [
+      "Analysis-driven",
+      "Editable",
+      "Measured repository data"
+    ],
+    "blocks": [
+      "RadialDendrogram",
+      "RadialBarChart"
+    ],
+    "coordinateSystems": [
+      "Polar"
+    ],
+    "file": {
+      "type": "MEASURED REPOSITORY DATA",
+      "name": "source_footprint.csv",
+      "description": "12 records. Nonempty physical lines and file bytes measured from eight explicitly selected current frontend files. Hierarchy denotes source ownership, not runtime dependencies.",
+      "files": [
+        "source_footprint.csv"
+      ]
+    },
+    "bindings": [
+      {
+        "field": "node_id / parent_id",
+        "role": "Explicit source ownership tree; terminals are source files"
+      },
+      {
+        "field": "nonempty_lines",
+        "role": "Outer radial bar length, lines; internal nodes carry zero to avoid double counting"
+      },
+      {
+        "field": "subsystem",
+        "role": "Consistent categorical color"
+      },
+      {
+        "field": "source_file / file_bytes",
+        "role": "Audit trail and an alternative editable size measure"
+      }
+    ],
+    "composition": "Radial Concat shares the ordered terminal-file angle domain. The outer bar chart is restricted to tree leaves; tree radius remains hierarchy depth.",
+    "editorHelp": {
+      "introduction": "Which selected source files account for the largest footprint, and where do they sit in the frontend structure? Nonempty physical lines and file bytes measured from eight explicitly selected current frontend files. Hierarchy denotes source ownership, not runtime dependencies. Axis ticks and labels are generated from bound fields; change bindings and axis visibility in Config. The starter keeps blocks separate for drag-and-drop authoring.",
+      "steps": [
+        {
+          "title": "Join size to structure",
+          "source": "Radial Bar Chart",
+          "target": "Outer radial Concat zone of the Radial Dendrogram",
+          "action": "Drag the bars to the outer Concat ring, sharing Angle. Keep node_id as the category on both blocks.",
+          "result": "Each terminal file aligns with exactly one source-size bar."
+        },
+        {
+          "title": "Inspect and edit",
+          "source": "Chart Config and data columns",
+          "target": "Radius and label controls",
+          "action": "Change the bar radius binding from nonempty_lines to file_bytes to compare storage footprint; keep the same tree and categorical angle. Toggle generated axis and leaf labels in Config.",
+          "result": "Structure is preserved while the size measure changes."
+        }
+      ]
+    }
+  }
+}

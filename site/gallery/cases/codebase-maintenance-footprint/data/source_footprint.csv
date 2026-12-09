@@ -1,0 +1,13 @@
+node_id,parent_id,label,source_file,nonempty_lines,file_bytes,subsystem
+Frontend,,Frontend,,0,0,Frontend
+Components,Frontend,Components,,0,0,Components
+App,Components,App,components/App.vue,1687,67510,Components
+EncodingConfigPanel,Components,EncodingConfigPanel,components/EncodingConfigPanel.vue,1593,96407,Components
+DeckglMapLayer,Components,DeckglMapLayer,components/DeckglMapLayer.vue,1367,63141,Components
+State,Frontend,State,,0,0,State
+useCanvasStore,State,useCanvasStore,stores/useCanvasStore.ts,5688,253398,State
+useDatasetStore,State,useDatasetStore,stores/useDatasetStore.ts,378,13489,State
+Rendering and data,Frontend,Rendering and data,,0,0,Rendering and data
+semanticRenderer,Rendering and data,semanticRenderer,utils/semanticRenderer.ts,1506,85028,Rendering and data
+advancedRenderer,Rendering and data,advancedRenderer,utils/advancedRenderer.ts,2058,126408,Rendering and data
+csvDataEngine,Rendering and data,csvDataEngine,utils/csvDataEngine.ts,348,13522,Rendering and data

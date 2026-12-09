@@ -22,13 +22,6 @@
       "bindings": {
         "y": "one metric per target axis"
       }
-    },
-    {
-      "chartType": "LineGraph",
-      "bindings": {
-        "x": "sample_index",
-        "y": "one metric per target axis"
-      }
     }
   ],
   "composition": [
@@ -37,19 +30,13 @@
       "parent": "ParallelCoordinatesPlot axis",
       "child": "SingleBoxplot",
       "target": "all five axes"
-    },
-    {
-      "type": "nested",
-      "parent": "ParallelCoordinatesPlot axis",
-      "child": "LineGraph",
-      "target": "above all five axes"
     }
   ],
   "expectedRender": {
     "parallelPaths": 48,
     "parallelAxes": 5,
     "nestedBoxplots": 5,
-    "nestedLineCharts": 5
+    "nestedLineCharts": 0
   },
   "data": [
     "data/multivariate_profiles.csv"
@@ -57,8 +44,8 @@
   "configuration": "configure.js",
   "gallery": {
     "number": "07",
-    "title": "Axis Distribution Profiles",
-    "description": "A five-axis portfolio view where every axis carries its own distribution box and an observation line above it.",
+    "title": "Portfolio Profiles & Distributions",
+    "description": "Compare 48 service observations across five independently scaled metrics. Slim box plots summarize each axis without covering the profile lines.",
     "tags": [
       "Nested",
       "Parallel Coordinates",
@@ -66,8 +53,7 @@
     ],
     "blocks": [
       "Parallel Coordinates",
-      "Single Box Plot",
-      "Line Chart"
+      "Single Box Plot"
     ],
     "coordinateSystems": [
       "Coordinate Free",
@@ -87,24 +73,20 @@
         "role": "Parallel axes and per-axis child Y"
       },
       {
-        "field": "sample_index",
-        "role": "Nested Line Chart X"
-      },
-      {
         "field": "segment",
         "role": "Parallel path color"
       }
     ],
-    "composition": "Nest one Box Plot directly on each Parallel Coordinates axis using the same metric domain and vertical extent, then place a metric-specific Line Chart above every axis without background frames.",
+    "composition": "Compare the five metrics using translucent parallel profiles. Nest a narrow Box Plot beside each axis, binding the matching metric and retaining its domain. A title and segment legend explain the view; sample order is not presented as a time trend.",
     "editorHelp": {
-      "introduction": "The starter places three fully bound blocks independently.",
+      "introduction": "The starter contains the parallel-coordinate chart and one bound Box Plot, plus a reading guide.",
       "steps": [
         {
-          "title": "Populate every axis",
-          "source": "Box Plot and Line Chart",
-          "target": "Parallel Coordinates axis marks",
-          "action": "Nest each source across all five axis targets and assign the matching metric field.",
-          "result": "Every axis shows both its distribution and its ordered observation profile."
+          "title": "Add slim axis distributions",
+          "source": "Box Plot",
+          "target": "The five parallel-axis targets",
+          "action": "Enter the parallel chart during the drag, nest the Box Plot across its five axes, then assign the metric belonging to each target. Use a narrow child width and a small left offset.",
+          "result": "Each metric has its own distribution summary while all 48 profiles remain visible."
         }
       ]
     }

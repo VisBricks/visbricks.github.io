@@ -1,0 +1,449 @@
+{
+  "slug": "clockmap-network-traffic",
+  "data": {
+    "kind": "table",
+    "file": "subnet_hourly_traffic.csv"
+  },
+  "blocks": [
+    {
+      "id": "volume",
+      "chartType": "RadialBarChart",
+      "name": "Absolute hourly traffic · inner color ring",
+      "frame": {
+        "x": 80,
+        "y": 100,
+        "width": 380,
+        "height": 380
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "equal_sector_radius",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "log10_bytes_plus_1",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ],
+        "axes": {
+          "theta": {
+            "visible": false,
+            "labelsVisible": false
+          },
+          "radius": {
+            "visible": false,
+            "labelsVisible": false
+          }
+        }
+      },
+      "visual": {
+        "role": "bar",
+        "config": {
+          "colorMapping": {
+            "type": "linear",
+            "domain": [
+              0,
+              8.070281550165392
+            ],
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#ffffff"
+              },
+              {
+                "offset": 0.22,
+                "color": "#fff7bc"
+              },
+              {
+                "offset": 0.55,
+                "color": "#fec44f"
+              },
+              {
+                "offset": 1,
+                "color": "#b30000"
+              }
+            ]
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0.12
+      }
+    },
+    {
+      "id": "share",
+      "chartType": "RadialBarChart",
+      "name": "Daily traffic distribution · radial bars",
+      "frame": {
+        "x": 540,
+        "y": 100,
+        "width": 380,
+        "height": 380
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "hour_share_pct",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ],
+        "axes": {
+          "theta": {
+            "visible": false,
+            "labelsVisible": false
+          },
+          "radius": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        }
+      },
+      "visual": {
+        "role": "bar",
+        "config": {
+          "color": "#4e9590",
+          "opacity": 0.9
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0.12
+      }
+    },
+    {
+      "id": "deviation",
+      "chartType": "RadialBarChart",
+      "name": "Timing difference from parent subnet · outer ring",
+      "frame": {
+        "x": 1000,
+        "y": 100,
+        "width": 380,
+        "height": 380
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "equal_sector_radius",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "parent_timing_delta_pp",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ],
+        "axes": {
+          "theta": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "radius": {
+            "visible": false,
+            "labelsVisible": false
+          }
+        }
+      },
+      "visual": {
+        "role": "bar",
+        "config": {
+          "colorMapping": {
+            "type": "linear",
+            "domain": [
+              -77.59018547,
+              77.59018547
+            ],
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#24658b"
+              },
+              {
+                "offset": 0.5,
+                "color": "#f7f7f2"
+              },
+              {
+                "offset": 1,
+                "color": "#b44752"
+              }
+            ]
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0.12
+      }
+    },
+    {
+      "id": "hourly-matrix",
+      "chartType": "MatrixDiagram",
+      "name": "Host × hour traffic heatmap",
+      "frame": {
+        "x": 1510,
+        "y": 100,
+        "width": 1050,
+        "height": 560
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "color": {
+            "field": "log10_bytes_plus_1",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ]
+      },
+      "visual": {
+        "role": "cell",
+        "config": {
+          "colorMapping": {
+            "type": "linear",
+            "domain": [
+              0,
+              8.070281550165392
+            ],
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#ffffff"
+              },
+              {
+                "offset": 0.22,
+                "color": "#fff7bc"
+              },
+              {
+                "offset": 0.55,
+                "color": "#fec44f"
+              },
+              {
+                "offset": 1,
+                "color": "#b30000"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "subnet-trends",
+      "chartType": "MultiLineChart",
+      "name": "Selected-subnet outgoing traffic by hour",
+      "frame": {
+        "x": 80,
+        "y": 1120,
+        "width": 1330,
+        "height": 430
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "bytes_out",
+            "type": "quantitative"
+          }
+        },
+        "series": {
+          "field": "node_id",
+          "type": "nominal"
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "subnet"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "host-ranking",
+      "chartType": "SingleBarChart",
+      "name": "Daily outgoing bytes by host",
+      "frame": {
+        "x": 1510,
+        "y": 730,
+        "width": 1050,
+        "height": 530
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "total_bytes_out",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          },
+          {
+            "id": "scope-is_summary",
+            "kind": "filter",
+            "mode": "values",
+            "field": "is_summary",
+            "values": [
+              "yes"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ]
+      },
+      "visual": {
+        "role": "bar",
+        "config": {
+          "color": "#4e9590"
+        }
+      }
+    }
+  ],
+  "glyph": {
+    "rings": [
+      "volume",
+      "share",
+      "deviation"
+    ],
+    "facet": {
+      "coordinateSystem": "Cartesian",
+      "rowField": "subnet_id",
+      "columnField": "host_rank"
+    },
+    "expectedGlyphs": 6,
+    "frame": {
+      "x": 80,
+      "y": 100
+    }
+  },
+  "compositions": [
+    {
+      "type": "concat",
+      "target": "volume",
+      "source": "share",
+      "sharedChannels": [
+        "angle"
+      ],
+      "direction": "radial",
+      "position": "after"
+    },
+    {
+      "type": "concat",
+      "target": "share",
+      "source": "deviation",
+      "sharedChannels": [
+        "angle"
+      ],
+      "direction": "radial",
+      "position": "after"
+    },
+    {
+      "type": "facet",
+      "source": "volume",
+      "rowField": "subnet_id",
+      "columnField": "host_rank"
+    }
+  ],
+  "colorDomains": {
+    "absoluteTraffic": [
+      0,
+      8.070281550165392
+    ],
+    "timingDifference": [
+      -77.59018547,
+      77.59018547
+    ]
+  },
+  "viewCount": 4
+}

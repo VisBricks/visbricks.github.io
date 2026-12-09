@@ -1,0 +1,129 @@
+{
+  "slug": "building-energy-balance",
+  "data": {
+    "kind": "table",
+    "file": "monthly_energy.csv"
+  },
+  "blocks": [
+    {
+      "id": "demand",
+      "chartType": "RadialStackedBarChart",
+      "name": "Monthly electricity demand by end use (kWh)",
+      "frame": {
+        "x": 90,
+        "y": 100,
+        "width": 760,
+        "height": 760
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "month",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "energy_kwh",
+            "type": "quantitative"
+          },
+          "series": {
+            "field": "end_use",
+            "type": "nominal"
+          }
+        },
+        "series": {
+          "field": "end_use",
+          "type": "nominal"
+        },
+        "dataTransforms": [
+          {
+            "id": "energy-reading-scope",
+            "kind": "filter",
+            "mode": "values",
+            "field": "reading_type",
+            "values": [
+              "demand"
+            ],
+            "single": true,
+            "purpose": "filter"
+          }
+        ],
+        "axes": {
+          "theta": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "radius": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      }
+    },
+    {
+      "id": "solar",
+      "chartType": "RadialBarChart",
+      "name": "Monthly photovoltaic generation (kWh)",
+      "frame": {
+        "x": 960,
+        "y": 100,
+        "width": 760,
+        "height": 760
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "month",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "energy_kwh",
+            "type": "quantitative"
+          }
+        },
+        "axes": {
+          "theta": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "radius": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "energy-reading-scope",
+            "kind": "filter",
+            "mode": "values",
+            "field": "reading_type",
+            "values": [
+              "generation"
+            ],
+            "single": true,
+            "purpose": "filter"
+          }
+        ]
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      }
+    }
+  ],
+  "compositions": [
+    {
+      "type": "concat",
+      "target": "demand",
+      "source": "solar",
+      "sharedChannels": [
+        "radius"
+      ],
+      "direction": "angular",
+      "position": "after"
+    }
+  ]
+}

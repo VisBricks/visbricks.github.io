@@ -1,0 +1,15 @@
+{
+  "cases": [
+    "aardvark-cell-lineage",
+    "clockmap-network-traffic"
+  ],
+  "scope": "Adapted core composite views with author-provided data; source systems, selection rules and omitted features are explicit in each case metadata and reference page.",
+  "candidates": [
+    {
+      "system": "visMOP",
+      "paper": "https://doi.org/10.1111/cgf.14828",
+      "code": "https://github.com/UniTuebingen-BDVA/visMOP",
+      "status": "Research candidate; no demonstration measurement table found in repository. Not presented as a reproduced case."
+    }
+  ]
+}

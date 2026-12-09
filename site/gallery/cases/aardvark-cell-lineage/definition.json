@@ -1,0 +1,153 @@
+{
+  "slug": "aardvark-cell-lineage",
+  "data": {
+    "kind": "table",
+    "file": "cell_lineage.csv"
+  },
+  "blocks": [
+    {
+      "id": "hierarchy",
+      "chartType": "Dendrogram",
+      "name": "Dendrogram — Aardvark · Cell lineage and growth",
+      "frame": {
+        "x": 80,
+        "y": 100,
+        "width": 1800,
+        "height": 1300
+      },
+      "chartSpec": {
+        "encodings": {
+          "key": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "parent": {
+            "field": "parent_id",
+            "type": "nominal"
+          }
+        },
+        "axes": {
+          "x": {
+            "visible": false,
+            "labelsVisible": false
+          },
+          "y": {
+            "visible": false,
+            "labelsVisible": false
+          }
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "chartType": "LineGraph",
+      "name": "Editable node profile — Aardvark · Cell lineage and growth",
+      "frame": {
+        "x": 2000,
+        "y": 200,
+        "width": 440,
+        "height": 240
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "lifetime_progress_pct",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "mass_relative_to_birth_pct",
+            "type": "quantitative"
+          }
+        },
+        "axes": {
+          "x": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "y": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        },
+        "series": {
+          "field": "node_id",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "id": "absolute-time",
+      "chartType": "MultiLineChart",
+      "name": "All seven cell tracks on the original source-time axis",
+      "frame": {
+        "x": 2100,
+        "y": 100,
+        "width": 1250,
+        "height": 650
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "source_time",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "mass_relative_to_birth_pct",
+            "type": "quantitative"
+          }
+        },
+        "series": {
+          "field": "node_id",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "id": "track-summary",
+      "chartType": "Scatterplot",
+      "name": "Observed track length and net relative mass change",
+      "frame": {
+        "x": 2100,
+        "y": 900,
+        "width": 1250,
+        "height": 650
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "observed_samples",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "net_mass_change_pct",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "node_id",
+            "type": "nominal"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-is_summary",
+            "kind": "filter",
+            "mode": "values",
+            "field": "is_summary",
+            "values": [
+              "yes"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ]
+      }
+    }
+  ],
+  "profileCount": 7,
+  "nestedOffset": {
+    "x": 120,
+    "y": 45
+  },
+  "profileDiameter": 270,
+  "viewCount": 3
+}

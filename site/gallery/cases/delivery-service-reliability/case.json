@@ -1,0 +1,184 @@
+{
+  "slug": "delivery-service-reliability",
+  "starter": "delivery-service-reliability",
+  "completedCase": "delivery-service-reliability-composed",
+  "status": "complete",
+  "configuration": "configure.js",
+  "data": [
+    "data/depot_outcomes.csv"
+  ],
+  "blocks": [
+    {
+      "id": "depots",
+      "chartType": "Scatterplot",
+      "name": "Depot order volume and late-delivery rate",
+      "frame": {
+        "x": 90,
+        "y": 100,
+        "width": 1050,
+        "height": 680
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "orders",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "late_rate_pct",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "depot_id",
+            "type": "nominal"
+          },
+          "size": {
+            "field": "orders",
+            "type": "quantitative"
+          }
+        },
+        "axes": {
+          "x": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "y": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        }
+      }
+    },
+    {
+      "id": "outcomes",
+      "chartType": "PieChart",
+      "name": "Delivery outcomes: on time and three recorded delay categories",
+      "frame": {
+        "x": 1300,
+        "y": 100,
+        "width": 260,
+        "height": 260
+      },
+      "chartSpec": {
+        "encodings": {},
+        "angleFields": [
+          {
+            "field": "on_time",
+            "type": "quantitative"
+          },
+          {
+            "field": "weather_delay",
+            "type": "quantitative"
+          },
+          {
+            "field": "capacity_delay",
+            "type": "quantitative"
+          },
+          {
+            "field": "address_delay",
+            "type": "quantitative"
+          }
+        ]
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      },
+      "adaptWide": true
+    }
+  ],
+  "composition": [
+    {
+      "type": "nested-pie",
+      "parent": "depots",
+      "child": "outcomes",
+      "angleFields": [
+        "on_time",
+        "weather_delay",
+        "capacity_delay",
+        "address_delay"
+      ],
+      "radiusField": "orders"
+    }
+  ],
+  "provenance": {
+    "kind": "Simulated operating scenario",
+    "description": "Ten simulated depots observed in one reporting month. Outcome categories are exclusive and exhaustive; late rates are derived from the same order counts. No actual logistics company is implied."
+  },
+  "analysisQuestion": "Which high-volume depots also have high late-delivery rates, and which recorded categories dominate their delayed orders?",
+  "preview": {
+    "path": "preview.svg",
+    "sha256": "7f5f3d533986932d656f81b63006a0f0817e2e0ee6f2c8bd863db47ca8fe0a03",
+    "kind": "data-driven-design-preview",
+    "thumbnail": {
+      "path": "preview.svg",
+      "sha256": "7f5f3d533986932d656f81b63006a0f0817e2e0ee6f2c8bd863db47ca8fe0a03",
+      "width": 1000,
+      "height": 800
+    }
+  },
+  "gallery": {
+    "number": "13",
+    "title": "Which depots need attention?",
+    "description": "Compare depot workload and late-delivery rate, then inspect the outcome mix inside each point. Every pie partitions exactly the orders represented by that depot.",
+    "tags": [
+      "Analysis-driven",
+      "Editable",
+      "Simulated operating scenario"
+    ],
+    "blocks": [
+      "Scatterplot",
+      "PieChart"
+    ],
+    "coordinateSystems": [
+      "Cartesian",
+      "Polar"
+    ],
+    "file": {
+      "type": "SIMULATED OPERATING SCENARIO",
+      "name": "depot_outcomes.csv",
+      "description": "10 records. Ten simulated depots observed in one reporting month. Outcome categories are exclusive and exhaustive; late rates are derived from the same order counts. No actual logistics company is implied.",
+      "files": [
+        "depot_outcomes.csv"
+      ]
+    },
+    "bindings": [
+      {
+        "field": "orders",
+        "role": "Scatter X and pie size, orders per reporting month"
+      },
+      {
+        "field": "late_rate_pct",
+        "role": "Scatter Y: 100 \u8133 late_orders / orders"
+      },
+      {
+        "field": "on_time / weather_delay / capacity_delay / address_delay",
+        "role": "Mutually exclusive outcome counts summing to orders"
+      },
+      {
+        "field": "depot_id",
+        "role": "Depot identity and inherited pie row context"
+      }
+    ],
+    "composition": "Nest a delivery-outcome Pie Chart in each Scatterplot point. Parent-row context keeps every pie scoped to one depot. The recorded categories describe outcomes and do not establish causal explanations.",
+    "editorHelp": {
+      "introduction": "Which high-volume depots also have high late-delivery rates, and which recorded categories dominate their delayed orders? Ten simulated depots observed in one reporting month. Outcome categories are exclusive and exhaustive; late rates are derived from the same order counts. No actual logistics company is implied. Axis ticks and labels are generated from bound fields; change bindings and axis visibility in Config. The starter keeps blocks separate for drag-and-drop authoring.",
+      "steps": [
+        {
+          "title": "Nest outcomes at each depot",
+          "source": "Delivery outcome Pie Chart",
+          "target": "Scatterplot center Enter portal, then a depot point",
+          "action": "Drag the Pie through Enter, continue to a point, and release on Nested. Repeat across the point level using the existing nested authoring controls.",
+          "result": "Each depot gets its own four-category outcome composition."
+        },
+        {
+          "title": "Change the analytical question",
+          "source": "late_orders data column",
+          "target": "Scatterplot Y axis",
+          "action": "Replace late_rate_pct with late_orders to compare absolute late-delivery burden instead of rates. The nested outcome counts remain bound to the same depot.",
+          "result": "The view supports either service-rate comparison or operational workload prioritization."
+        }
+      ]
+    }
+  }
+}

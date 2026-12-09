@@ -1,0 +1,560 @@
+{
+  "slug": "clockmap-network-traffic",
+  "starter": "clockmap-network-traffic",
+  "completedCase": "clockmap-network-traffic-composed",
+  "status": "complete",
+  "configuration": "configure.js",
+  "data": [
+    "data/subnet_hourly_traffic.csv"
+  ],
+  "blocks": [
+    {
+      "id": "volume",
+      "chartType": "RadialBarChart",
+      "name": "Absolute hourly traffic · inner color ring",
+      "frame": {
+        "x": 80,
+        "y": 100,
+        "width": 380,
+        "height": 380
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "equal_sector_radius",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "log10_bytes_plus_1",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ],
+        "axes": {
+          "theta": {
+            "visible": false,
+            "labelsVisible": false
+          },
+          "radius": {
+            "visible": false,
+            "labelsVisible": false
+          }
+        }
+      },
+      "visual": {
+        "role": "bar",
+        "config": {
+          "colorMapping": {
+            "type": "linear",
+            "domain": [
+              0,
+              8.070281550165392
+            ],
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#ffffff"
+              },
+              {
+                "offset": 0.22,
+                "color": "#fff7bc"
+              },
+              {
+                "offset": 0.55,
+                "color": "#fec44f"
+              },
+              {
+                "offset": 1,
+                "color": "#b30000"
+              }
+            ]
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0.12
+      }
+    },
+    {
+      "id": "share",
+      "chartType": "RadialBarChart",
+      "name": "Daily traffic distribution · radial bars",
+      "frame": {
+        "x": 540,
+        "y": 100,
+        "width": 380,
+        "height": 380
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "hour_share_pct",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ],
+        "axes": {
+          "theta": {
+            "visible": false,
+            "labelsVisible": false
+          },
+          "radius": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        }
+      },
+      "visual": {
+        "role": "bar",
+        "config": {
+          "color": "#4e9590",
+          "opacity": 0.9
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0.12
+      }
+    },
+    {
+      "id": "deviation",
+      "chartType": "RadialBarChart",
+      "name": "Timing difference from parent subnet · outer ring",
+      "frame": {
+        "x": 1000,
+        "y": 100,
+        "width": 380,
+        "height": 380
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "equal_sector_radius",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "parent_timing_delta_pp",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ],
+        "axes": {
+          "theta": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "radius": {
+            "visible": false,
+            "labelsVisible": false
+          }
+        }
+      },
+      "visual": {
+        "role": "bar",
+        "config": {
+          "colorMapping": {
+            "type": "linear",
+            "domain": [
+              -77.59018547,
+              77.59018547
+            ],
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#24658b"
+              },
+              {
+                "offset": 0.5,
+                "color": "#f7f7f2"
+              },
+              {
+                "offset": 1,
+                "color": "#b44752"
+              }
+            ]
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0.12
+      }
+    },
+    {
+      "id": "hourly-matrix",
+      "chartType": "MatrixDiagram",
+      "name": "Host × hour traffic heatmap",
+      "frame": {
+        "x": 1510,
+        "y": 100,
+        "width": 1050,
+        "height": 560
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "color": {
+            "field": "log10_bytes_plus_1",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ]
+      },
+      "visual": {
+        "role": "cell",
+        "config": {
+          "colorMapping": {
+            "type": "linear",
+            "domain": [
+              0,
+              8.070281550165392
+            ],
+            "stops": [
+              {
+                "offset": 0,
+                "color": "#ffffff"
+              },
+              {
+                "offset": 0.22,
+                "color": "#fff7bc"
+              },
+              {
+                "offset": 0.55,
+                "color": "#fec44f"
+              },
+              {
+                "offset": 1,
+                "color": "#b30000"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "subnet-trends",
+      "chartType": "MultiLineChart",
+      "name": "Selected-subnet outgoing traffic by hour",
+      "frame": {
+        "x": 80,
+        "y": 1120,
+        "width": 1330,
+        "height": 430
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "bytes_out",
+            "type": "quantitative"
+          }
+        },
+        "series": {
+          "field": "node_id",
+          "type": "nominal"
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "subnet"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "host-ranking",
+      "chartType": "SingleBarChart",
+      "name": "Daily outgoing bytes by host",
+      "frame": {
+        "x": 1510,
+        "y": 730,
+        "width": 1050,
+        "height": 530
+      },
+      "chartSpec": {
+        "encodings": {
+          "x": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "total_bytes_out",
+            "type": "quantitative"
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "scope-node_kind",
+            "kind": "filter",
+            "mode": "values",
+            "field": "node_kind",
+            "values": [
+              "host"
+            ],
+            "single": false,
+            "purpose": "filter"
+          },
+          {
+            "id": "scope-is_summary",
+            "kind": "filter",
+            "mode": "values",
+            "field": "is_summary",
+            "values": [
+              "yes"
+            ],
+            "single": false,
+            "purpose": "filter"
+          }
+        ]
+      },
+      "visual": {
+        "role": "bar",
+        "config": {
+          "color": "#4e9590"
+        }
+      }
+    }
+  ],
+  "composition": [
+    {
+      "type": "concat",
+      "target": "volume",
+      "source": "share",
+      "sharedChannels": [
+        "angle"
+      ],
+      "direction": "radial",
+      "position": "after"
+    },
+    {
+      "type": "concat",
+      "target": "share",
+      "source": "deviation",
+      "sharedChannels": [
+        "angle"
+      ],
+      "direction": "radial",
+      "position": "after"
+    },
+    {
+      "type": "facet",
+      "source": "volume",
+      "rowField": "subnet_id",
+      "columnField": "host_rank"
+    }
+  ],
+  "gallery": {
+    "number": "12",
+    "title": "ClockMap+ · Multi-ring traffic investigation",
+    "description": "Six three-ring host fingerprints combine absolute traffic, within-day concentration and timing difference from the parent subnet. A heatmap, subnet trend chart and daily-volume ranking support cross-checking. Author-provided network data; extended design inspired by SmartAdP and visMOP.",
+    "tags": [
+      "Complex glyph",
+      "Radial Concat",
+      "Facet",
+      "Four views"
+    ],
+    "blocks": [
+      "Radial Bar × 3",
+      "Matrix",
+      "Multi-line Chart",
+      "Bar Chart"
+    ],
+    "coordinateSystems": [
+      "Cartesian",
+      "Polar"
+    ],
+    "file": {
+      "type": "PUBLISHED VA DEMO DATA",
+      "name": "subnet_hourly_traffic.csv",
+      "description": "216 observations. The public sample CSV contains 8,382 host rows. Choose the two /24 prefixes with most host rows, breaking ties lexicographically, then the three highest-total-volume hosts in each. All 24 hourly values are retained. Subnet and root values aggregate only these six selected hosts, not their complete original subnets.",
+      "files": [
+        "subnet_hourly_traffic.csv",
+        "reference.html"
+      ]
+    },
+    "bindings": [
+      {
+        "field": "hour",
+        "role": "Identical ordered angle domain for all three glyph rings; heatmap columns and trend X"
+      },
+      {
+        "field": "log10_bytes_plus_1",
+        "role": "Inner ring and heatmap color, fixed shared traffic domain; zero maps to white"
+      },
+      {
+        "field": "hour_share_pct",
+        "role": "Middle radial bars: percent of that host’s daily traffic; local numeric radius ticks"
+      },
+      {
+        "field": "parent_timing_delta_pp",
+        "role": "Outer ring: signed difference from parent subnet daily profile, percentage points; blue below, white equal, red above"
+      },
+      {
+        "field": "subnet_id / host_rank",
+        "role": "Two rows × three columns of complete glyphs; host rank is descending total bytes within each selected subnet"
+      },
+      {
+        "field": "bytes_out / total_bytes_out",
+        "role": "Subnet hourly trends and one-row-per-host daily-volume ranking"
+      }
+    ],
+    "composition": "Radial Concat three independently editable rings on their common 24-hour Angle domain; Facet the complete glyph by subnet and within-subnet host rank. The three supporting views retain explicit host/subnet filters.",
+    "editorHelp": {
+      "introduction": "Compare timing and volume separately: use the inner ring for absolute activity, middle bars for within-day concentration, and the outer ring for departure from the parent subnet timing profile. Then check the heatmap, subnet trends and total-volume ranking. Supporting views are independently editable; linked brushing is not implemented.",
+      "steps": [
+        {
+          "title": "Build one complete glyph",
+          "source": "The three independent Polar blocks",
+          "target": "Outer radial Concat ring",
+          "action": "Drag Share outside Volume and share Angle. Append Deviation outside Share using radial Concat. All members retain the same ordered 24 hours.",
+          "result": "One open three-ring Concat composition with independently editable fields and color mappings."
+        },
+        {
+          "title": "Repeat the entire glyph",
+          "source": "The complete three-ring Concat",
+          "target": "Facet controls",
+          "action": "Select all three ring members and facet in Cartesian layout with subnet_id as rows and host_rank as columns.",
+          "result": "Six complete glyphs, with the three-ring composition retained within each cell."
+        },
+        {
+          "title": "Cross-check using supporting views",
+          "source": "Heatmap, subnet line chart and daily-volume bars",
+          "target": "Standard chart Config and data field controls",
+          "action": "Inspect exact hour patterns in the heatmap, selected-host aggregation in the subnet curves, and total volume in the ranking. Change fields and filters independently.",
+          "result": "Complementary measurements explain what each glyph pattern represents."
+        }
+      ]
+    }
+  },
+  "reference": {
+    "system": "ClockMap (EuroVis 2012)",
+    "paper": "https://ff.cx/clockmap/",
+    "code": "https://github.com/f2cx/ClockMap",
+    "data": "https://raw.githubusercontent.com/f2cx/ClockMap/master/data/traffic.sample.csv",
+    "selection": "The public sample CSV contains 8,382 host rows. Choose the two /24 prefixes with most host rows, breaking ties lexicographically, then the three highest-total-volume hosts in each. All 24 hourly values are retained. Subnet and root values aggregate only these six selected hosts, not their complete original subnets.",
+    "sourceSha256": "c89da91b0e73d368d2f758a42d7a9aa4f8c9ca7b0906df8e63f7b5988126b04c",
+    "license": "MIT; author repository license included with the data."
+  },
+  "adaptation": {
+    "scope": "Core composite-view adaptation, not a full reproduction of the VA system",
+    "limitations": "Extended design using ClockMap public data, informed by SmartAdP, visMOP and SeqDynamics. Three-ring glyphs use six selected hosts; subnet totals include only these hosts. Middle-ring radii have local numeric ticks: do not assume the same radial maximum across glyphs. Auxiliary charts share data semantics, not linked brushing. Does not reproduce these systems’ domain algorithms or full interactions."
+  },
+  "preview": {
+    "path": "preview.svg",
+    "sha256": "71e4c8320a98a442bcc246866c85af271f2d3851b6c573b60fb6099a2aec0a37",
+    "kind": "data-driven-design-preview",
+    "thumbnail": {
+      "path": "preview.svg",
+      "sha256": "71e4c8320a98a442bcc246866c85af271f2d3851b6c573b60fb6099a2aec0a37",
+      "width": 1730,
+      "height": 1010
+    }
+  },
+  "derivedFields": {
+    "hour_share_pct": "100 * bytes_out / total_bytes_out",
+    "parent_timing_delta_pp": "hour_share_pct - the parent node same-hour share of its own daily total",
+    "active_hours": "Count of hours with bytes_out > 0",
+    "peak_hour_share_pct": "100 * maximum hourly bytes / daily total",
+    "is_summary": "Exactly one designated row per node; no new measurement"
+  },
+  "designReferences": [
+    {
+      "system": "ClockMap",
+      "role": "Equal-angle 24-hour traffic signature and original data",
+      "url": "https://ff.cx/clockmap/"
+    },
+    {
+      "system": "SmartAdP",
+      "role": "Complex radial summary glyph and supporting comparison views; design inspiration only",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/08/SmartAdP_Zheng.pdf"
+    },
+    {
+      "system": "visMOP",
+      "role": "Separate inner and outer glyph rings for distinct information; design inspiration only",
+      "url": "https://doi.org/10.1111/cgf.14828"
+    },
+    {
+      "system": "SeqDynamics",
+      "role": "Overview and complementary detail/comparison views; design inspiration only",
+      "url": "https://www.xiameng.org/EuroVIS2020_SeqDynamics.pdf"
+    }
+  ]
+}

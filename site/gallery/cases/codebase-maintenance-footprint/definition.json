@@ -1,0 +1,97 @@
+{
+  "slug": "codebase-maintenance-footprint",
+  "data": {
+    "kind": "table",
+    "file": "source_footprint.csv"
+  },
+  "blocks": [
+    {
+      "id": "structure",
+      "chartType": "RadialDendrogram",
+      "name": "Source ownership hierarchy",
+      "frame": {
+        "x": 90,
+        "y": 100,
+        "width": 760,
+        "height": 760
+      },
+      "chartSpec": {
+        "encodings": {
+          "key": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "parent": {
+            "field": "parent_id",
+            "type": "nominal"
+          },
+          "theta": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "color": {
+            "field": "subsystem",
+            "type": "nominal"
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      }
+    },
+    {
+      "id": "footprint",
+      "chartType": "RadialBarChart",
+      "name": "Nonempty source lines per file",
+      "frame": {
+        "x": 960,
+        "y": 100,
+        "width": 760,
+        "height": 760
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "node_id",
+            "type": "nominal"
+          },
+          "radius": {
+            "field": "nonempty_lines",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "subsystem",
+            "type": "nominal"
+          }
+        },
+        "axes": {
+          "theta": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "radius": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      }
+    }
+  ],
+  "compositions": [
+    {
+      "type": "concat",
+      "target": "structure",
+      "source": "footprint",
+      "sharedChannels": [
+        "angle"
+      ],
+      "direction": "radial",
+      "position": "after"
+    }
+  ]
+}

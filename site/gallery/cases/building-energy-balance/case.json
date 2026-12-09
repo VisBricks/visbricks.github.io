@@ -1,0 +1,211 @@
+{
+  "slug": "building-energy-balance",
+  "starter": "building-energy-balance",
+  "completedCase": "building-energy-balance-composed",
+  "status": "complete",
+  "configuration": "configure.js",
+  "data": [
+    "data/monthly_energy.csv"
+  ],
+  "blocks": [
+    {
+      "id": "demand",
+      "chartType": "RadialStackedBarChart",
+      "name": "Monthly electricity demand by end use (kWh)",
+      "frame": {
+        "x": 90,
+        "y": 100,
+        "width": 760,
+        "height": 760
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "month",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "energy_kwh",
+            "type": "quantitative"
+          },
+          "series": {
+            "field": "end_use",
+            "type": "nominal"
+          }
+        },
+        "series": {
+          "field": "end_use",
+          "type": "nominal"
+        },
+        "dataTransforms": [
+          {
+            "id": "energy-reading-scope",
+            "kind": "filter",
+            "mode": "values",
+            "field": "reading_type",
+            "values": [
+              "demand"
+            ],
+            "single": true,
+            "purpose": "filter"
+          }
+        ],
+        "axes": {
+          "theta": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "radius": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        }
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      }
+    },
+    {
+      "id": "solar",
+      "chartType": "RadialBarChart",
+      "name": "Monthly photovoltaic generation (kWh)",
+      "frame": {
+        "x": 960,
+        "y": 100,
+        "width": 760,
+        "height": 760
+      },
+      "chartSpec": {
+        "encodings": {
+          "segment": {
+            "field": "month",
+            "type": "ordinal"
+          },
+          "radius": {
+            "field": "energy_kwh",
+            "type": "quantitative"
+          }
+        },
+        "axes": {
+          "theta": {
+            "visible": true,
+            "labelsVisible": true
+          },
+          "radius": {
+            "visible": true,
+            "labelsVisible": true
+          }
+        },
+        "dataTransforms": [
+          {
+            "id": "energy-reading-scope",
+            "kind": "filter",
+            "mode": "values",
+            "field": "reading_type",
+            "values": [
+              "generation"
+            ],
+            "single": true,
+            "purpose": "filter"
+          }
+        ]
+      },
+      "polar": {
+        "angleSpan": 360,
+        "innerRadiusRatio": 0
+      }
+    }
+  ],
+  "composition": [
+    {
+      "type": "concat",
+      "target": "demand",
+      "source": "solar",
+      "sharedChannels": [
+        "radius"
+      ],
+      "direction": "angular",
+      "position": "after"
+    }
+  ],
+  "provenance": {
+    "kind": "Simulated operating scenario",
+    "description": "Twelve explicitly simulated monthly readings for one all-electric building. Demand equals heating plus cooling plus baseload; solar is separately metered generation. Values are not claimed to come from an actual building."
+  },
+  "analysisQuestion": "Does solar generation peak when this building needs electricity, and which end uses explain seasonal demand?",
+  "preview": {
+    "path": "preview.svg",
+    "sha256": "99925bde861661dfcd18b7aca1ce2fd80befe5d593450c7dde11743baf950aa4",
+    "kind": "data-driven-design-preview",
+    "thumbnail": {
+      "path": "preview.svg",
+      "sha256": "99925bde861661dfcd18b7aca1ce2fd80befe5d593450c7dde11743baf950aa4",
+      "width": 1000,
+      "height": 800
+    }
+  },
+  "gallery": {
+    "number": "12",
+    "title": "Does solar match seasonal demand?",
+    "description": "A two-sector energy glyph places monthly electricity end uses and solar generation on one kWh radius. The seasonal cycle remains ordered within each half.",
+    "tags": [
+      "Analysis-driven",
+      "Editable",
+      "Simulated operating scenario"
+    ],
+    "blocks": [
+      "RadialStackedBarChart",
+      "RadialBarChart"
+    ],
+    "coordinateSystems": [
+      "Polar"
+    ],
+    "file": {
+      "type": "SIMULATED OPERATING SCENARIO",
+      "name": "monthly_energy.csv",
+      "description": "48 long-form measurements: twelve months, three additive demand end uses, and separately metered solar generation. Simulated operations for one building.",
+      "files": [
+        "monthly_energy.csv"
+      ]
+    },
+    "bindings": [
+      {
+        "field": "month",
+        "role": "Ordered month categories within each angular sector"
+      },
+      {
+        "field": "energy_kwh",
+        "role": "Monthly electricity in kWh; shared radius for both demand and generation"
+      },
+      {
+        "field": "end_use",
+        "role": "Heating, cooling, baseload; demand stacked series"
+      },
+      {
+        "field": "reading_type",
+        "role": "Explicit chart-local filter: demand versus generation"
+      }
+    ],
+    "composition": "Angular Concat shares Radius in kWh and keeps the two monthly angle sequences separate. This is seasonal energy balance, not evidence of hourly self-consumption or grid independence.",
+    "editorHelp": {
+      "introduction": "Does solar generation peak when this building needs electricity, and which end uses explain seasonal demand? Twelve explicitly simulated monthly readings for one all-electric building. Demand equals heating plus cooling plus baseload; solar is separately metered generation. Values are not claimed to come from an actual building. Axis ticks and labels are generated from bound fields; change bindings and axis visibility in Config. The starter keeps blocks separate for drag-and-drop authoring.",
+      "steps": [
+        {
+          "title": "Build the energy glyph",
+          "source": "Solar Radial Bar Chart",
+          "target": "Angular Concat zone at the start or end ray of the demand chart",
+          "action": "Drag solar to the angular Concat zone and share Radius. Both radius measures are monthly electricity in kWh.",
+          "result": "Demand and generation occupy adjacent angular sectors with one energy scale."
+        },
+        {
+          "title": "Explore a different layout",
+          "source": "Solar block",
+          "target": "Outer radial Concat ring",
+          "action": "Split the Concat, then drag solar to the demand chart outer ring and share Angle instead. Keep the identical ordered month domain.",
+          "result": "An alternative concentric glyph aligns the same month across two radial tracks; radial scales are then independent."
+        }
+      ]
+    }
+  }
+}

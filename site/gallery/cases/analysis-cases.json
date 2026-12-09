@@ -1,0 +1,9 @@
+{
+  "slugs": [
+    "codebase-maintenance-footprint",
+    "building-energy-balance",
+    "delivery-service-reliability"
+  ],
+  "editorBundle": "assets/editor-BDP2UiG5.js",
+  "notes": "Case-owned declarative modules, actual editable charts. Preview SVGs are data-driven design illustrations, not captured editor renders. Existing entries and archives retained."
+}
