@@ -8,7 +8,5 @@
   "axis-distribution-profiles",
   "adaptive-network-profiles",
   "retweet-community-hexbin",
-  "keyword-flow-sankey",
-  "aardvark-cell-lineage",
-  "clockmap-network-traffic"
+  "keyword-flow-sankey"
 ]

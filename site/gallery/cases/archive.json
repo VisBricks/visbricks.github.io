@@ -9,6 +9,8 @@
     "island-logistics-map",
     "codebase-maintenance-footprint",
     "building-energy-balance",
-    "delivery-service-reliability"
+    "delivery-service-reliability",
+    "aardvark-cell-lineage",
+    "clockmap-network-traffic"
   ]
 }
