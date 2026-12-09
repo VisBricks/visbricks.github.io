@@ -1,3 +1,5 @@
+import { frameGalleryCharts } from "../_shared/componentFrames.js";
+
 /** Five-metric portfolio comparison with slim, field-matched axis distributions. */
 export async function configure(context, compose = true) {
   const {
@@ -164,5 +166,6 @@ export async function configure(context, compose = true) {
     viewPan.value = { x: (viewport.width - 220 - bounds.width * zoom) / 2 - bounds.minX * zoom,
       y: (viewport.height - bounds.height * zoom) / 2 - bounds.minY * zoom };
   }
+  frameGalleryCharts(canvasNodes.value);
   return true;
 }

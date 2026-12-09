@@ -519,13 +519,13 @@
   },
   "preview": {
     "path": "preview.svg",
-    "sha256": "71e4c8320a98a442bcc246866c85af271f2d3851b6c573b60fb6099a2aec0a37",
+    "sha256": "d9d0c1189da17c141b9b6bf58992268e7fecea0ca5d7ee672cbb04194361ef30",
     "kind": "data-driven-design-preview",
     "thumbnail": {
       "path": "preview.svg",
-      "sha256": "71e4c8320a98a442bcc246866c85af271f2d3851b6c573b60fb6099a2aec0a37",
-      "width": 1730,
-      "height": 1010
+      "sha256": "d9d0c1189da17c141b9b6bf58992268e7fecea0ca5d7ee672cbb04194361ef30",
+      "width": 1748,
+      "height": 1032
     }
   },
   "derivedFields": {

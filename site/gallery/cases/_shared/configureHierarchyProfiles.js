@@ -1,4 +1,5 @@
 import { configureShowcase } from "./configureCase.js";
+import { frameGalleryCharts } from "./componentFrames.js";
 export async function configureHierarchyProfiles(context, definition, compose = true) {
  const { canvasNodes, canvasRef, chartDrilldown, nextTick, nodeLocalToSelectionScopePoint, compositionDropZoneAtPoint,
  enterNestedDropLevel, commitCompositionDrop, toSelectionScopePoint, updateNestedPosition, updateNestedChildScale,
@@ -47,5 +48,6 @@ export async function configureHierarchyProfiles(context, definition, compose = 
   const z = clamp(Math.min((frame.width - 100) / bounds.width, (frame.height - 100) / bounds.height), MIN_ZOOM, MAX_ZOOM);
   viewZoom.value = z; viewPan.value = { x: (frame.width - bounds.width * z) / 2 - bounds.minX * z, y: (frame.height - bounds.height * z) / 2 - bounds.minY * z };
  }
+ frameGalleryCharts(canvasNodes.value);
  return true;
 }

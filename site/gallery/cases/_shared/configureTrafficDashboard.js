@@ -1,4 +1,5 @@
 import { configureShowcase } from "./configureCase.js";
+import { frameGalleryCharts } from "./componentFrames.js";
 export async function configureTrafficDashboard(context, definition, compose = true) {
  const { canvasNodes, findCanvasNode, renderChartNode, registerChartRelationship, executeComposition,
  createFacetFromFields, setSelection, nextTick, canvasRef, getCanvasNodeListBounds, viewPan, viewZoom, clamp, MIN_ZOOM, MAX_ZOOM } = context;
@@ -23,7 +24,21 @@ export async function configureTrafficDashboard(context, definition, compose = t
   if (!root || root.children?.length !== definition.glyph.expectedGlyphs) throw new Error("Expected six complete host glyph cells");
   root.name = "Host temporal fingerprints · three rings per glyph";
   root.x = definition.glyph.frame.x; root.y = definition.glyph.frame.y;
+  // Each facet cell contains three co-located rings in their original chart coordinates.
+  const columns = [...new Set(root.children.map(cell => cell.x))].sort((a, b) => a - b);
+  const rows = [...new Set(root.children.map(cell => cell.y))].sort((a, b) => a - b);
+  const width = Math.max(...rings.map(ring => ring.width));
+  const height = Math.max(...rings.map(ring => ring.height));
+  const gap = 12;
+  for (const cell of root.children) {
+   cell.x = columns.indexOf(cell.x) * (width + gap);
+   cell.y = rows.indexOf(cell.y) * (height + gap);
+   Object.assign(cell, { width, height, galleryFrame: true });
+  }
+  root.width = columns.length * (width + gap) - gap;
+  root.height = rows.length * (height + gap) - gap;
  }
+ frameGalleryCharts(canvasNodes.value);
  setSelection([]); await nextTick(); await nextTick();
  const bounds = getCanvasNodeListBounds(canvasNodes.value), frame = canvasRef.value?.getBoundingClientRect();
  if (bounds && frame) { const z = clamp(Math.min((frame.width - 100) / bounds.width, (frame.height - 100) / bounds.height), MIN_ZOOM, MAX_ZOOM);
